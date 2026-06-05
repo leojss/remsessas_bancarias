@@ -1,0 +1,41 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE e ferramentas
+.vscode/
+.idea/
+.pytest_cache/
+
+# Variáveis de ambiente com credenciais confidenciais (Supabase)
+.env
+
+# Bancos de dados e logs locais de execução
+logs/
+metadata/
+
+# Ignorar arquivos de dados de transações nas pastas de fontes e destinos,
+# mas rastrear e manter as estruturas de pastas no Git usando os arquivos .gitkeep
+Dados/Fonte_1/*
+!Dados/Fonte_1/.gitkeep
+
+Dados/Fonte_2/*
+!Dados/Fonte_2/.gitkeep
+
+Dados/Fonte_3/*
+!Dados/Fonte_3/.gitkeep
+
+Dados/Fontes_Parciais/Fonte_Parcial_1/*
+!Dados/Fontes_Parciais/Fonte_Parcial_1/.gitkeep
+
+Dados/Fontes_Parciais/Fonte_Parcial_2/*
+!Dados/Fontes_Parciais/Fonte_Parcial_2/.gitkeep
+
+Dados/Fontes_Parciais/Fonte_Parcial_3/*
+!Dados/Fontes_Parciais/Fonte_Parcial_3/.gitkeep
+
+Dados/Destino_Fontes/*
+!Dados/Destino_Fontes/.gitkeep
+
+Dados/Destino_Fontes_Parciais/*
+!Dados/Destino_Fontes_Parciais/.gitkeep

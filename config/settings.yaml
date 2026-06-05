@@ -1,0 +1,51 @@
+# Configurações do Pipeline de ETL - VAN Centralizada
+
+# Diretório base dos dados (caminho absoluto ou relativo à raiz do projeto)
+base_dir: "c:/Users/LeonardoSilva/Documents/PROJETO_VAN_CENTRALIZADO/Dados"
+
+# Mapeamento de Pastas de Entrada
+sources:
+  fontes_principais:
+    - "Fonte_1"
+    - "Fonte_2"
+    - "Fonte_3"
+  fontes_parciais: "Fontes_Parciais"
+
+# Mapeamento de Pastas de Saída
+destinations:
+  destino_fontes: "Destino_Fontes"
+  destino_fontes_parciais: "Destino_Fontes_Parciais"
+
+# Regras de Negócio
+rules:
+  # Extensões de arquivo a buscar
+  file_extensions:
+    - ".rem"
+    - ".REM"
+  # Tamanho do nome randômico gerado (exigência do sistema)
+  random_name_length: 8
+  # Se deve preservar a estrutura de subpastas de Fontes_Parciais em Destino_Fontes_Parciais
+  preserve_subfolders_parciais: true
+  # Se deve preservar subpastas para Fonte_1 a 3 em Destino_Fontes (se falso, joga tudo direto na pasta destino)
+  preserve_subfolders_fontes: false
+
+# Configuração do Supabase
+supabase:
+  # Nome da tabela onde os metadados serão gravados
+  table_name: "van_processed_files"
+  url_env_var: "SUPABASE_URL"
+  key_env_var: "SUPABASE_KEY"
+  # Se true, permite rodar localmente salvando no SQLite se as credenciais do Supabase estiverem ausentes.
+  # Defina como false em produção para exigir gravação obrigatória no Supabase.
+  allow_local_fallback: true
+
+# Configuração do SQLite (Usado para desenvolvimento/simulação quando allow_local_fallback: true)
+sqlite:
+  db_path: "metadata/metadata.db"
+  table_name: "processed_files"
+
+# Configurações de Log
+logging:
+  log_dir: "logs"
+  log_file: "etl_process.log"
+  log_level: "INFO"
