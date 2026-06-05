@@ -106,8 +106,16 @@ class DatabaseManager:
         if not self.supabase_client:
             return False
 
+        # Filtra os campos para enviar apenas os que existem na tabela do Supabase
+        allowed_keys = {
+            "original_name", "original_path", "original_dir", "file_size_bytes", "file_hash",
+            "file_ctime", "file_mtime", "remittance_type", "new_name", "destination_path",
+            "destination_dir", "processed_at", "airflow_run_id", "status", "error_message"
+        }
+        supabase_data = {k: v for k, v in data.items() if k in allowed_keys}
+
         try:
-            self.supabase_client.table(self.config.supabase_table).insert(data).execute()
+            self.supabase_client.table(self.config.supabase_table).insert(supabase_data).execute()
             logger.info(f"Metadados enviados ao Supabase com sucesso: {data.get('original_name')}")
             return True
         except Exception as e:
